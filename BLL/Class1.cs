@@ -2,7 +2,8 @@
 {
     public class Class1
     {
-        // Testing My CI pipeline.
+        // Testing my CI pipeline.
+        // Second test for my CI pipeline.
 
     }
 }
