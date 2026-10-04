@@ -5,7 +5,7 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [ "master", "develop", "Lodger", "Receptionist", "OperationalM", "Lodger/*", "Receptionist/*", "OperationalM/*", ]
+    branches: [ "master", "develop", "Lodger", "Receptionist", "OperationalM", "Lodger/*", "Receptionist/*", "OperationalM/*", "feature/*" ]
   pull_request:
     branches: [ "master" ]
 
