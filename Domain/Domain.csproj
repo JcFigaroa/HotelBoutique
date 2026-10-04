@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="DTO\OperationalM\" />
+    <Folder Include="DTO\Receptionist\" />
+  </ItemGroup>
+
 </Project>
