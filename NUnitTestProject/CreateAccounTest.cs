@@ -55,20 +55,5 @@ namespace NUnitTestProject
             Assert.AreEqual("Email and password are required.", result.ErrorMessage);
         }
 
-        //[Test]
-        //public void CreateAccount_ShouldFail_WhenEmailAlreadyExists()
-        //{
-        //    var dto = new CreateAccountDto
-        //    {
-        //        Email = "test@example.com",
-        //        Password = "123"
-        //    };
-
-        //    _userRepositoryMock.Setup(repo => repo.UserExists(dto.Email)).Returns(true);
-        //    var result = _userService.CreateAccount(dto);
-
-        //    Assert.IsFalse(result.Success);
-        //    Assert.AreEqual("Email already exists.", result.ErrorMessage);
-        //}
     }
 }
