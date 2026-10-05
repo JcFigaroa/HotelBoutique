@@ -23,7 +23,7 @@ namespace NUnitTestProject
         {
             var dto = new Domain.DTO.Lodger.CreateAccountDto
             {
-                Email = "",
+                Email = "Not empty",
                 Password = "123"
             };
 
