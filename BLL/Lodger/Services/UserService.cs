@@ -32,6 +32,10 @@ namespace BLL.Lodger.Services
                 Password = dto.Password // plain text for now
             };
 
+            Console.WriteLine($"SERVICE Email: '{dto.Email}'");
+            Console.WriteLine($"SERVICE Password: '{dto.Password}'");
+
+
             _repo.AddUser(user);
 
             return (true, null);
