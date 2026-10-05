@@ -1,15 +1,13 @@
 ﻿using Domain.DTO.Lodger;
 using Domain.Enitites;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using BLL.Lodger.Interfaces;
+using BCrypt.Net;
+
 
 namespace BLL.Lodger.Services
 {
-    public class UserService : IUserService
+    public class UserService : IUserService 
     {
         private readonly DAL.Lodger.Interfaces.IUserRepository _repo;
 
@@ -28,10 +26,17 @@ namespace BLL.Lodger.Services
 
             var user = new User
             {
+                Name = dto.Name,
+                Surname = dto.Surname,
+                Birthdate = dto.Birthdate,
                 Email = dto.Email,
-                Password = dto.Password // plain text for now
+                Password = BCrypt.Net.BCrypt.HashPassword(dto.Password)
+
+                // Verfiy Password (bool isValid = BCrypt.Net.BCrypt.Verify(password, hashedPassword);)
             };
 
+            Console.WriteLine("BCrypt type: " + BCrypt.Net.BCrypt.HashPassword("test"));
+            Console.WriteLine("HASHED: " + user.Password);
             Console.WriteLine($"SERVICE Email: '{dto.Email}'");
             Console.WriteLine($"SERVICE Password: '{dto.Password}'");
 

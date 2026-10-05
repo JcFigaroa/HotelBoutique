@@ -23,7 +23,10 @@ namespace NUnitTestProject
         {
             var dto = new Domain.DTO.Lodger.CreateAccountDto
             {
-                Email = "Not empty",
+                Name = "John",
+                Surname = "Doe",
+                Birthdate = new DateOnly(1990, 1, 1),
+                Email = "",
                 Password = "123"
             };
 
@@ -38,12 +41,12 @@ namespace NUnitTestProject
         {
             var dto = new Domain.DTO.Lodger.CreateAccountDto
             {
+                Name = "John",
+                Surname = "Doe",
+                Birthdate = new DateOnly(1990, 1, 1),
                 Email = "test@example.com",
                 Password = ""
             };
-
-            Console.WriteLine($"Email: '{dto.Email}'");
-            Console.WriteLine($"Password: '{dto.Password}'");
 
 
             var result = _userService.CreateAccount(dto);
