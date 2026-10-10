@@ -35,11 +35,6 @@ namespace BLL.Lodger.Services
                 // Verfiy Password (bool isValid = BCrypt.Net.BCrypt.Verify(password, hashedPassword);)
             };
 
-            Console.WriteLine("BCrypt type: " + BCrypt.Net.BCrypt.HashPassword("test"));
-            Console.WriteLine("HASHED: " + user.Password);
-            Console.WriteLine($"SERVICE Email: '{dto.Email}'");
-            Console.WriteLine($"SERVICE Password: '{dto.Password}'");
-
 
             _repo.AddUser(user);
 
