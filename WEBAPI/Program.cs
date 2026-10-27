@@ -4,6 +4,8 @@ using DAL.Lodger.Interfaces;
 using DAL.Lodger.Repositories;
 using DAL.DataConnection;
 using Microsoft.EntityFrameworkCore;
+using BLL.OperationalM.Interfaces;
+using BLL.OperationalM.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -12,7 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="OperationalM\" />
     <Folder Include="Receptionist\" />
   </ItemGroup>
 

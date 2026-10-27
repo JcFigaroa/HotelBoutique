@@ -1,18 +1,22 @@
-﻿using BLL.Lodger.Interfaces;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Domain.Enitites;
+using AutoMapper;
+using Domain.DTO.OperationalM;
+using BLL.OperationalM.Interfaces;
 
-namespace Hotel.Controllers.Lodger
+namespace Hotel.Controllers.OperationalM
 {
     [ApiController]
     [Route("api/[controller]")]
     public class RoomController : ControllerBase
     {
         private readonly IRoomService _roomService;
+        private readonly IMapper _mapper;
 
-        public RoomController(IRoomService roomService)
+        public RoomController(IRoomService roomService, IMapper mapper)
         {
             _roomService = roomService;
+            _mapper = mapper;
         }
 
         // GET: api/room
@@ -37,8 +41,9 @@ namespace Hotel.Controllers.Lodger
 
         // POST: api/room
         [HttpPost]
-        public IActionResult AddRoom([FromBody] Room room)
+        public IActionResult AddRoom(RoomDto dto)
         {
+            var room = _mapper.Map<Room>(dto);  
             var addedRoom = _roomService.AddRoom(room);
             return CreatedAtAction(nameof(GetRoom), new { id = addedRoom.Id }, addedRoom);
         }

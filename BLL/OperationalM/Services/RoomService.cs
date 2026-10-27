@@ -1,13 +1,15 @@
 ﻿using DAL.Lodger.Interfaces;
 using Domain.Enitites;
-using BLL.Lodger.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BLL.OperationalM.Interfaces;
+using BLL.OperationalM.Validations;
+using Microsoft.Extensions.Options;
 
-namespace BLL.Lodger.Services
+namespace BLL.OperationalM.Services
 {
     public class RoomService : IRoomService
     {
@@ -30,6 +32,7 @@ namespace BLL.Lodger.Services
 
         public Room AddRoom(Room room)
         {
+            RoomValidation.ValidateRoom(room);
             return _repo.AddRoom(room);
         }
     }

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Domain.DTO.Lodger;
 using Domain.Enitites;
+using Domain.DTO.OperationalM;
 
 namespace Hotel.Mapping
 {
@@ -17,6 +18,8 @@ namespace Hotel.Mapping
             CreateMap<CreateAccountDto, User>();
             CreateMap<User, CreateAccountDto>();
 
+            CreateMap<RoomDto, Room>();
+            CreateMap<Room, RoomDto>();
            
         }
     }

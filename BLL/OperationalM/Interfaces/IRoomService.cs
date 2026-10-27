@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BLL.Lodger.Interfaces
+namespace BLL.OperationalM.Interfaces
 {
     public interface IRoomService
     {
