@@ -28,6 +28,10 @@ builder.Services.AddDbContext<HotelDbContext>(options =>
     )
 );
 
+// Configure AutoMapper
+builder.Services.AddAutoMapper(typeof(Program));
+
+
 // Allow CORS for the frontend application React
 builder.Services.AddCors(options =>
 {

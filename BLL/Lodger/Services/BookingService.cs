@@ -21,24 +21,16 @@ namespace BLL.Lodger.Services
             _roomRepo = roomRepo;
         }
 
-        public (bool Success, string Error) CreateBooking(CreateBookingDto dto)
+        public (bool Success, string Error) CreateBooking(Booking booking)
         {
-            if (dto.CheckIn >= dto.CheckOut)
+            if (booking.CheckIn >= booking.CheckOut)
                 return (false, "Check-out must be after check-in.");
 
-            if (!IsRoomAvailable(dto.RoomId, dto.CheckIn, dto.CheckOut))
+            if (!IsRoomAvailable(booking.RoomId, booking.CheckIn, booking.CheckOut))
                 return (false, "Room is not available.");
 
-            var room = _roomRepo.GetRoom(dto.RoomId);
+            var room = _roomRepo.GetRoom(booking.RoomId);
 
-            var booking = new Booking
-            {
-                RoomId = dto.RoomId,
-                UserId = dto.UserId,
-                CheckIn = dto.CheckIn,
-                CheckOut = dto.CheckOut,
-                TotalPrice = CalculatePrice(room.Price, dto.CheckIn, dto.CheckOut)
-            };
 
             _bookingRepo.AddBooking(booking);
 

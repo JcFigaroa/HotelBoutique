@@ -4,11 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Domain.DTO.Lodger;
+using Domain.Enitites;
 
 namespace BLL.Lodger.Interfaces
 {
     public interface IBookingService
     {
-        (bool Success, string Error) CreateBooking(CreateBookingDto dto);
+        (bool Success, string Error) CreateBooking(Booking booking);
     }
 }
