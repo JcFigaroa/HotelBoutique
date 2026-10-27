@@ -16,24 +16,15 @@ namespace BLL.Lodger.Services
             _repo = repo;
         }
 
-        public (bool Success, string ErrorMessage) CreateAccount(CreateAccountDto dto)
+        public (bool Success, string ErrorMessage) CreateAccount(User user)
         {
-            if (string.IsNullOrWhiteSpace(dto.Email) || string.IsNullOrWhiteSpace(dto.Password))
+            if (string.IsNullOrWhiteSpace(user.Email) || string.IsNullOrWhiteSpace(user.Password))
                 return (false, "Email and password are required.");
 
-            if (_repo.GetByEmail(dto.Email) != null)
+            if (_repo.GetByEmail(user.Email) != null)
                 return (false, "Email already exists.");
 
-            var user = new User
-            {
-                Name = dto.Name,
-                Surname = dto.Surname,
-                Birthdate = dto.Birthdate,
-                Email = dto.Email,
-                Password = BCrypt.Net.BCrypt.HashPassword(dto.Password)
-
-                // Verfiy Password (bool isValid = BCrypt.Net.BCrypt.Verify(password, hashedPassword);)
-            };
+            user.Password = BCrypt.Net.BCrypt.HashPassword(user.Password);
 
 
             _repo.AddUser(user);
