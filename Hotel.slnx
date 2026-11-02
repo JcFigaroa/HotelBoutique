@@ -2,5 +2,6 @@
   <Project Path="BLL/BLL.csproj" />
   <Project Path="DAL/DAL.csproj" />
   <Project Path="Domain/Domain.csproj" Id="13ab5c66-afaa-42d8-8105-1fc0eb616332" />
+  <Project Path="NUnitTestProject/NUnitTestProject.csproj" Id="24cdda63-6b01-473b-970d-5de0ac9bc5d7" />
   <Project Path="WEBAPI/Hotel.csproj" />
 </Solution>
