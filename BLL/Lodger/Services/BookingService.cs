@@ -47,8 +47,9 @@ namespace BLL.Lodger.Services
             );
         }
 
-        private decimal CalculatePrice(decimal nightlyRate, DateTime checkIn, DateTime checkOut)
+        public decimal CalculatePrice(decimal nightlyRate, DateTime checkIn, DateTime checkOut)
         {
+
             var nights = (checkOut - checkIn).Days;
             return nightlyRate * nights;
         }

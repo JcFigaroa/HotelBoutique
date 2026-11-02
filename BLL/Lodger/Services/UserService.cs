@@ -7,7 +7,7 @@ using BCrypt.Net;
 
 namespace BLL.Lodger.Services
 {
-    public class UserService : IUserService 
+    public class UserService : IUserService
     {
         private readonly DAL.Lodger.Interfaces.IUserRepository _repo;
 

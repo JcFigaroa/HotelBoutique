@@ -12,7 +12,7 @@ namespace Domain.Enitites
 
         // Foreign keys
         public int RoomId { get; set; }
-        public int UserId { get; set; }
+        public int? UserId { get; set; }
 
         // Date range
         public DateTime CheckIn { get; set; }
@@ -29,6 +29,6 @@ namespace Domain.Enitites
 
         // Navigation properties
         public Room Room { get; set; }
-        public User User { get; set; }
+        public User? User { get; set; } 
     }
 }
