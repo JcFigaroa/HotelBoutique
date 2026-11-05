@@ -30,7 +30,8 @@ namespace BLL.Lodger.Services
                 return (false, "Room is not available.");
 
             var room = _roomRepo.GetRoom(booking.RoomId);
-
+            
+            booking.TotalPrice = CalculatePrice(room.Price, booking.CheckIn, booking.CheckOut);
 
             _bookingRepo.AddBooking(booking);
 
@@ -51,7 +52,22 @@ namespace BLL.Lodger.Services
         {
 
             var nights = (checkOut - checkIn).Days;
-            return nightlyRate * nights;
+            
+            return nightlyRate * nights + 55; // 55euro for cleaning fee
+        }
+
+        public IEnumerable<Room> GetAvailableRooms(DateTime checkIn, DateTime checkOut)
+        {
+            var allRooms = _roomRepo.GetAllRooms();
+            var availableRooms = new List<Room>();
+            foreach (var room in allRooms)
+            {
+                if (IsRoomAvailable(room.Id, checkIn, checkOut))
+                {
+                    availableRooms.Add(room);
+                }
+            }
+            return availableRooms;
         }
     }
 }

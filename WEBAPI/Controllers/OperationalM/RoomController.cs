@@ -39,6 +39,9 @@ namespace Hotel.Controllers.OperationalM
             return Ok(room);
         }
 
+
+
+
         // POST: api/room
         [HttpPost]
         public IActionResult AddRoom(RoomDto dto)
