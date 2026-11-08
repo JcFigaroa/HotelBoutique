@@ -18,6 +18,7 @@ namespace DAL.Lodger.Repositories
             _context = context;
         }
 
+        // Need to understand why is this green.
         public Room GetRoom(int id)
         {
             return _context.Rooms
