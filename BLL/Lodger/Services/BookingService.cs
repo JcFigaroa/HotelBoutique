@@ -1,5 +1,6 @@
 ﻿using DAL.Lodger.Interfaces;
 using Domain.Enitites;
+using Domain.DTO.OperationalM;
 using Domain.DTO.Lodger;
 using BLL.Lodger.Interfaces;
 using System;
@@ -21,7 +22,7 @@ namespace BLL.Lodger.Services
             _roomRepo = roomRepo;
         }
 
-        public (bool Success, string Error) CreateBooking(Booking booking)
+        public (bool Success, string? Error) CreateBooking(Booking booking)
         {
             if (booking.CheckIn >= booking.CheckOut)
                 return (false, "Check-out must be after check-in.");
@@ -30,7 +31,10 @@ namespace BLL.Lodger.Services
                 return (false, "Room is not available.");
 
             var room = _roomRepo.GetRoom(booking.RoomId);
-            
+
+            if (room == null)
+                return (false, "Room not found.");
+
             booking.TotalPrice = CalculatePrice(room.Price, booking.CheckIn, booking.CheckOut);
 
             _bookingRepo.AddBooking(booking);
@@ -56,15 +60,18 @@ namespace BLL.Lodger.Services
             return nightlyRate * nights + 55; // 55euro for cleaning fee
         }
 
-        public IEnumerable<Room> GetAvailableRooms(DateTime checkIn, DateTime checkOut)
+        public IEnumerable<AvailableRoomDto> GetAvailableRooms(DateTime checkIn, DateTime checkOut)
         {
             var allRooms = _roomRepo.GetAllRooms();
-            var availableRooms = new List<Room>();
+            var availableRooms = new List<AvailableRoomDto>();
+
             foreach (var room in allRooms)
             {
                 if (IsRoomAvailable(room.Id, checkIn, checkOut))
                 {
-                    availableRooms.Add(room);
+                    availableRooms.Add(new AvailableRoomDto{
+                        Id = room.Id,RoomName = room.RoomName,Capacity = room.Capacity, PricePerNight = room.Price,TotalPrice = CalculatePrice(room.Price,checkIn,checkOut)
+                    });
                 }
             }
             return availableRooms;

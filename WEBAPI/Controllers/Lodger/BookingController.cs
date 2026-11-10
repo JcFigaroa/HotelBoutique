@@ -36,8 +36,8 @@ namespace Hotel.Controllers.Lodger
         [HttpGet("available-rooms")]
         public IActionResult GetAvailableRooms([FromQuery] DateTime checkIn, [FromQuery] DateTime checkOut)
         {
-            var availableRooms = _service.GetAvailableRooms(checkIn, checkOut);
-            return Ok(availableRooms);
+            var rooms = _service.GetAvailableRooms(checkIn, checkOut);
+            return Ok(rooms);
         }
     }
 }
