@@ -62,6 +62,7 @@ namespace BLL.Lodger.Services
 
         public IEnumerable<AvailableRoomDto> GetAvailableRooms(DateTime checkIn, DateTime checkOut)
         {
+
             var allRooms = _roomRepo.GetAllRooms();
             var availableRooms = new List<AvailableRoomDto>();
 
