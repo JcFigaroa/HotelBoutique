@@ -30,5 +30,24 @@ namespace Hotel.Controllers.Lodger
 
             return Ok("Booking created successfully.");
         }
+
+
+        // Available rooms endpoint
+        [HttpGet("available-rooms")]
+        public IActionResult GetAvailableRooms([FromQuery] DateTime checkIn, [FromQuery] DateTime checkOut)
+        {
+            try
+            {
+                var rooms = _service.GetAvailableRooms(
+                    checkIn,
+                    checkOut);
+
+                return Ok(rooms);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }
