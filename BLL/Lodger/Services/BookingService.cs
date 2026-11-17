@@ -53,5 +53,7 @@ namespace BLL.Lodger.Services
             var nights = (checkOut - checkIn).Days;
             return nightlyRate * nights;
         }
+
+        //Testing git branch 
     }
 }
