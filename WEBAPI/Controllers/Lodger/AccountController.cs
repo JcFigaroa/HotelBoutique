@@ -22,7 +22,7 @@ namespace Hotel.Controllers.Lodger
         }
 
         [HttpPost("create-account")]
-        public IActionResult CreateAccount(CreateBookingDto dto)
+        public IActionResult CreateAccount(CreateAccountDto dto)
         {
             var user = _mapper.Map<User>(dto);
             var result = _userService.CreateAccount(user);

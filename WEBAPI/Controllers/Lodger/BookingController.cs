@@ -36,12 +36,18 @@ namespace Hotel.Controllers.Lodger
         [HttpGet("available-rooms")]
         public IActionResult GetAvailableRooms([FromQuery] DateTime checkIn, [FromQuery] DateTime checkOut)
         {
-            if (checkIn >= checkOut)
-                return BadRequest(
-                    "Check-out date must be after check-in date.");
+            try
+            {
+                var rooms = _service.GetAvailableRooms(
+                    checkIn,
+                    checkOut);
 
-            var rooms = _service.GetAvailableRooms(checkIn, checkOut);
-            return Ok(rooms);
+                return Ok(rooms);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
     }
 }

@@ -19,7 +19,7 @@ namespace DAL.Lodger.Repositories
         }
 
         // Need to understand why is this green.
-        public Room? GetRoom(int id)
+        public Room GetRoom(int id)
         {
             var room = _context.Rooms
                 .FirstOrDefault(r => r.Id == id);
