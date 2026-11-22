@@ -1,0 +1,48 @@
+# Runs the whole app: database + backend API + frontend website.
+# Put this file in C:\Users\jeanc\Hotel (next to Hotel.slnx).
+
+services:
+
+  # 1) SQL Server database (replaces SQLEXPRESS while running in Docker)
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "HotelDocker_Pass123"
+    ports:
+      - "14333:1433"         # lets tools on your PC (SSMS, dotnet ef) reach the database
+    volumes:
+      - hotel-db-data:/var/opt/mssql   # keeps your data when containers stop
+    healthcheck:
+      # Asks SQL Server "SELECT 1" until it answers (works with old and new SQL tools paths)
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -P HotelDocker_Pass123 -C -l 5 -Q 'SELECT 1' || /opt/mssql-tools/bin/sqlcmd -S 127.0.0.1 -U sa -P HotelDocker_Pass123 -l 5 -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 15s
+      retries: 20
+      start_period: 60s
+
+  # 2) ASP.NET Core API
+  api:
+    build: .                 # uses the Dockerfile in this folder
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"     # keeps Swagger on
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=HotelDb;User Id=sa;Password=HotelDocker_Pass123;Encrypt=True;TrustServerCertificate=True"
+    ports:
+      - "5267:8080"          # your PC's port 5267 -> container's port 8080
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # 3) React frontend (served by nginx)
+  web:
+    build:
+      context: ../boutique_frontend   # CHANGE THIS if your frontend folder is somewhere else
+      args:
+        VITE_API_URL: "http://localhost:5267/api"
+    ports:
+      - "5173:80"            # open http://localhost:5173 in your browser
+    depends_on:
+      - api
+
+volumes:
+  hotel-db-data:
