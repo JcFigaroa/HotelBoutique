@@ -32,22 +32,22 @@ namespace Hotel.Controllers.Lodger
         }
 
 
-        // Available rooms endpoint
-        [HttpGet("available-rooms")]
-        public IActionResult GetAvailableRooms([FromQuery] DateTime checkIn, [FromQuery] DateTime checkOut)
-        {
-            try
-            {
-                var rooms = _service.GetAvailableRooms(
-                    checkIn,
-                    checkOut);
+        //// Available rooms endpoint
+        //[HttpGet("available-rooms")]
+        //public IActionResult GetAvailableRooms([FromQuery] DateTime checkIn, [FromQuery] DateTime checkOut)
+        //{
+        //    try
+        //    {
+        //        var rooms = _service.GetAvailableRooms(
+        //            checkIn,
+        //            checkOut);
 
-                return Ok(rooms);
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-        }
+        //        return Ok(rooms);
+        //    }
+        //    catch (ArgumentException ex)
+        //    {
+        //        return BadRequest(ex.Message);
+        //    }
+        //}
     }
 }
