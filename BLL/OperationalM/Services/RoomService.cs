@@ -22,7 +22,12 @@ namespace BLL.OperationalM.Services
 
         public Room GetRoom(int id)
         {
-            return _repo.GetRoom(id);
+            var room = _repo.GetRoom(id);
+
+            if (room == null)
+                throw new KeyNotFoundException($"Room with ID {id} not found.");
+
+            return room;
         }
 
         public List<Room> GetAllRooms()

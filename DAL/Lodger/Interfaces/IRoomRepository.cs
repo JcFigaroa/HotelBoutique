@@ -9,7 +9,7 @@ namespace DAL.Lodger.Interfaces
 {
     public interface IRoomRepository
     {
-        Room GetRoom(int id);
+        Room? GetRoom(int id);
         List<Room> GetAllRooms();
         Room AddRoom(Room room);
     }

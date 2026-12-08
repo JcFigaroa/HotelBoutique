@@ -19,15 +19,20 @@ namespace DAL.Lodger.Repositories
         }
 
         // Need to understand why is this green.
-        public Room GetRoom(int id)
+        //public Room GetRoom(int id)
+        //{
+        //    var room = _context.Rooms
+        //        .FirstOrDefault(r => r.Id == id);
+
+        //    if (room == null)
+        //        throw new KeyNotFoundException($"Room {id} was not found.");
+
+        //    return room;
+        //}
+
+        public Room? GetRoom(int id)
         {
-            var room = _context.Rooms
-                .FirstOrDefault(r => r.Id == id);
-
-            if (room == null)
-                throw new KeyNotFoundException($"Room {id} was not found.");
-
-            return room;
+            return _context.Rooms.FirstOrDefault(r => r.Id == id);
         }
 
         public List<Room> GetAllRooms()
