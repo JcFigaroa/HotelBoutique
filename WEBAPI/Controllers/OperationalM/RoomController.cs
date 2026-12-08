@@ -29,14 +29,15 @@ namespace Hotel.Controllers.OperationalM
         [HttpGet("{id}")]
         public IActionResult GetRoom(int id)
         {
-            var room = _roomService.GetRoom(id);
-
-            if (room == null)
-                return NotFound($"Room with ID {id} not found.");
-
-            return Ok(room);
+            try
+            {
+                return Ok(_roomService.GetRoom(id));
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
-
 
 
 
