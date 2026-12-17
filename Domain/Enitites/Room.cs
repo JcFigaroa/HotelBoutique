@@ -12,7 +12,7 @@ namespace Domain.Enitites
         public string RoomName { get; set; }
         public int Capacity { get; set; }
         public decimal Price { get; set; }
-        public byte[]? Image { get; set; }
+        public byte[]? Image { get; set; } 
 
 
     }
