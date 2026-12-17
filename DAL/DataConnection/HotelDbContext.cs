@@ -15,7 +15,10 @@ namespace DAL.DataConnection
         {
         }
 
+        public DbSet<User> Users { get; set; }
         public DbSet<Room> Rooms { get; set; }
         public DbSet<Booking> Bookings { get; set; }
+
+
     }
 }

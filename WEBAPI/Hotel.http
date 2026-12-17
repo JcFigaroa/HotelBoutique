@@ -1,6 +1,14 @@
-@Hotel_HostAddress = http://localhost:5267
+@Hotel_HostAddress = https://localhost:7224
 
-GET {{Hotel_HostAddress}}/weatherforecast/
+GET {{Hotel_HostAddress}}/weatherforecast
 Accept: application/json
 
 ###
+
+POST {{Hotel_HostAddress}}/api/lodger/create-account
+Content-Type: application/json
+{
+  "email": "johndoe1@example.com",
+  "password": "SecurePassword123"
+}
+
